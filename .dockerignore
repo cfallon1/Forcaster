@@ -1,0 +1,18 @@
+# Build image
+docker build -t country-forecast-ml .
+
+# Run container
+docker run -p 5000:5000 --name ml-api country-forecast-ml
+
+# Run with docker-compose
+docker-compose up -d
+
+# Run tests in container
+docker run country-forecast-ml pytest tests/ -v --cov=src
+
+# Stop and remove
+docker stop ml-api
+docker rm ml-api
+
+# Or with docker-compose
+docker-compose down
